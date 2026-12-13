@@ -1,0 +1,15 @@
+Permütasyon testi | N = 2000 | büyük olay: alan >= 5,000,000 km², süre >= 4 sa | tohum = 42
+Fırtına penceresi: Dst minimumu -24 sa / +48 sa. 'tum' = şiddetli + en az 3 saatlik orta.
+
+merkez isaret   firtina    olay gozlenen% genel_ort% genel_95%   kat  p_genel mevs_ort% mevs_95%   kat   p_mevs
+---------------------------------------------------------------------------------------------------------------
+codg   pozitif  tum        1414      42.1       16.6      20.2  2.53   0.0005      16.5     20.4  2.56   0.0005
+codg   pozitif  siddetli   1414       9.3        3.0       4.4  3.13   0.0005       2.8      3.9  3.29   0.0005
+codg   negatif  tum        1508      44.0       16.9      20.1  2.60   0.0005      18.9     22.9  2.33   0.0005
+codg   negatif  siddetli   1508      10.8        3.0       4.4  3.54   0.0005       3.5      5.3  3.10   0.0005
+esag   pozitif  tum        1254      42.6       16.7      19.7  2.55   0.0005      17.1     20.7  2.49   0.0005
+esag   pozitif  siddetli   1254      10.0        3.0       4.3  3.31   0.0005       3.1      4.3  3.17   0.0005
+esag   negatif  tum        1364      42.4       16.9      19.9  2.51   0.0005      18.7     22.8  2.27   0.0005
+esag   negatif  siddetli   1364       9.5        3.1       4.3  3.10   0.0005       3.6      4.8  2.65   0.0005
+
+p değerinin alt sınırı 1/(N+1) = 0.0005; bu değer 'p < 0.0005' diye raporlanır.

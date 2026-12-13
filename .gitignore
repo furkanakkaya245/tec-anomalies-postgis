@@ -1,0 +1,36 @@
+# Credentials: never commit
+urs_cookies.txt
+.netrc
+_netrc
+pgpass.conf
+.pgpass
+.env
+*.env
+
+# Input data (kept outside the repository, see README)
+*.Z
+*.gz
+*.zip
+*.??i
+*.??I
+*.INX
+*.inx
+*.csv
+!data/*.csv
+!results/*.csv
+
+# Logs and scratch
+yukleme_hatalari.txt
+*.log
+__pycache__/
+*.pyc
+.venv/
+
+# Slide-size figures (regenerate with 16_figures.py --format slide)
+figures_slide/
+figures_2017_09/
+
+# QGIS temporary and lock files
+*.qgs~
+*.qgz~
+*.qgd

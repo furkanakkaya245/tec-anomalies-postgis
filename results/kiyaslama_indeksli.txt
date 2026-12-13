@@ -1,0 +1,213 @@
+        calisma_zamani         | tec_olcum_indeks_sayisi 
+-------------------------------+-------------------------
+ 2026-12-12 10:17:16.197871+00 |                      20
+(1 satýr)
+
+                                                                                          QUERY PLAN                                                                                          
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual time=131.856..131.856 rows=1 loops=1)
+   Buffers: shared hit=3 read=8797
+   ->  Index Scan using tec_olcum_2015_merkez_id_hucre_id_epok_idx on tec_olcum_2015 tec_olcum (actual time=0.861..130.913 rows=8760 loops=1)
+         Index Cond: ((merkez_id = 1) AND (hucre_id = 1410) AND (epok >= '2015-01-01 00:00:00+00'::timestamp with time zone) AND (epok < '2016-01-01 00:00:00+00'::timestamp with time zone))
+         Buffers: shared hit=3 read=8797
+ Planning:
+   Buffers: shared hit=219 read=5 dirtied=3
+ Planning Time: 5.988 ms
+ Execution Time: 131.875 ms
+(9 satýr)
+
+                                                                                          QUERY PLAN                                                                                          
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual time=5.307..5.307 rows=1 loops=1)
+   Buffers: shared hit=8797
+   ->  Index Scan using tec_olcum_2015_merkez_id_hucre_id_epok_idx on tec_olcum_2015 tec_olcum (actual time=0.030..4.638 rows=8760 loops=1)
+         Index Cond: ((merkez_id = 1) AND (hucre_id = 1410) AND (epok >= '2015-01-01 00:00:00+00'::timestamp with time zone) AND (epok < '2016-01-01 00:00:00+00'::timestamp with time zone))
+         Buffers: shared hit=8797
+ Planning:
+   Buffers: shared hit=1
+ Planning Time: 0.207 ms
+ Execution Time: 5.330 ms
+(9 satýr)
+
+                                                                     QUERY PLAN                                                                      
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual time=438.917..438.921 rows=1 loops=1)
+   Buffers: shared hit=2 read=53716 written=1081
+   ->  Append (actual time=0.502..434.881 rows=53484 loops=1)
+         Buffers: shared hit=2 read=53716 written=1081
+         ->  Index Scan using tec_olcum_2011_merkez_id_hucre_id_epok_idx on tec_olcum_2011 tec_olcum_1 (actual time=0.501..34.264 rows=4380 loops=1)
+               Index Cond: ((merkez_id = 1) AND (hucre_id = 1410))
+               Buffers: shared read=4400
+         ->  Index Scan using tec_olcum_2012_merkez_id_hucre_id_epok_idx on tec_olcum_2012 tec_olcum_2 (actual time=1.443..45.949 rows=4392 loops=1)
+               Index Cond: ((merkez_id = 1) AND (hucre_id = 1410))
+               Buffers: shared read=4413 written=810
+         ->  Index Scan using tec_olcum_2013_merkez_id_hucre_id_epok_idx on tec_olcum_2013 tec_olcum_3 (actual time=0.685..26.882 rows=4380 loops=1)
+               Index Cond: ((merkez_id = 1) AND (hucre_id = 1410))
+               Buffers: shared read=4400 written=41
+         ->  Index Scan using tec_olcum_2014_merkez_id_hucre_id_epok_idx on tec_olcum_2014 tec_olcum_4 (actual time=0.449..29.035 rows=5268 loops=1)
+               Index Cond: ((merkez_id = 1) AND (hucre_id = 1410))
+               Buffers: shared hit=1 read=5291 written=1
+         ->  Index Scan using tec_olcum_2015_merkez_id_hucre_id_epok_idx on tec_olcum_2015 tec_olcum_5 (actual time=0.051..61.977 rows=8760 loops=1)
+               Index Cond: ((merkez_id = 1) AND (hucre_id = 1410))
+               Buffers: shared read=8797 written=146
+         ->  Index Scan using tec_olcum_2016_merkez_id_hucre_id_epok_idx on tec_olcum_2016 tec_olcum_6 (actual time=0.741..86.151 rows=8784 loops=1)
+               Index Cond: ((merkez_id = 1) AND (hucre_id = 1410))
+               Buffers: shared hit=1 read=8821 written=25
+         ->  Index Scan using tec_olcum_2017_merkez_id_hucre_id_epok_idx on tec_olcum_2017 tec_olcum_7 (actual time=1.481..74.760 rows=8760 loops=1)
+               Index Cond: ((merkez_id = 1) AND (hucre_id = 1410))
+               Buffers: shared read=8797 written=58
+         ->  Index Scan using tec_olcum_2018_merkez_id_hucre_id_epok_idx on tec_olcum_2018 tec_olcum_8 (actual time=0.380..72.656 rows=8760 loops=1)
+               Index Cond: ((merkez_id = 1) AND (hucre_id = 1410))
+               Buffers: shared read=8797
+         ->  Seq Scan on tec_olcum_diger tec_olcum_9 (actual time=0.020..0.021 rows=0 loops=1)
+               Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+ Planning:
+   Buffers: shared hit=374 read=8 dirtied=4
+ Planning Time: 25.979 ms
+ Execution Time: 438.980 ms
+(34 satýr)
+
+                                                                                 QUERY PLAN                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate (actual time=131.398..138.093 rows=2 loops=1)
+   Group Key: tec_olcum.merkez_id
+   Buffers: shared hit=34 read=2130
+   ->  Gather Merge (actual time=131.382..138.075 rows=2 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=34 read=2130
+         ->  Sort (actual time=27.546..27.548 rows=1 loops=3)
+               Sort Key: tec_olcum.merkez_id
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared hit=34 read=2130
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               Worker 1:  Sort Method: quicksort  Memory: 25kB
+               ->  Partial HashAggregate (actual time=27.515..27.515 rows=1 loops=3)
+                     Group Key: tec_olcum.merkez_id
+                     Batches: 1  Memory Usage: 24kB
+                     Buffers: shared hit=20 read=2130
+                     Worker 0:  Batches: 1  Memory Usage: 24kB
+                     Worker 1:  Batches: 1  Memory Usage: 24kB
+                     ->  Parallel Bitmap Heap Scan on tec_olcum_2015 tec_olcum (actual time=2.263..17.493 rows=122688 loops=3)
+                           Recheck Cond: ((epok >= '2015-03-17 00:00:00+00'::timestamp with time zone) AND (epok < '2015-03-19 00:00:00+00'::timestamp with time zone))
+                           Rows Removed by Index Recheck: 5579
+                           Heap Blocks: lossy=2080
+                           Buffers: shared hit=20 read=2130
+                           ->  Bitmap Index Scan on tec_olcum_2015_epok_idx (actual time=2.033..2.033 rows=20800 loops=1)
+                                 Index Cond: ((epok >= '2015-03-17 00:00:00+00'::timestamp with time zone) AND (epok < '2015-03-19 00:00:00+00'::timestamp with time zone))
+                                 Buffers: shared hit=20 read=50
+ Planning:
+   Buffers: shared hit=6 read=7 dirtied=1
+ Planning Time: 4.464 ms
+ Execution Time: 141.334 ms
+(31 satýr)
+
+                                                                                 QUERY PLAN                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate (actual time=103.447..110.794 rows=2 loops=1)
+   Group Key: tec_olcum.merkez_id
+   Buffers: shared hit=2089 read=69
+   ->  Gather Merge (actual time=103.435..110.781 rows=2 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=2089 read=69
+         ->  Sort (actual time=20.752..20.753 rows=1 loops=3)
+               Sort Key: tec_olcum.merkez_id
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared hit=2089 read=69
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               Worker 1:  Sort Method: quicksort  Memory: 25kB
+               ->  Partial HashAggregate (actual time=20.739..20.739 rows=1 loops=3)
+                     Group Key: tec_olcum.merkez_id
+                     Batches: 1  Memory Usage: 24kB
+                     Buffers: shared hit=2075 read=69
+                     Worker 0:  Batches: 1  Memory Usage: 24kB
+                     Worker 1:  Batches: 1  Memory Usage: 24kB
+                     ->  Parallel Bitmap Heap Scan on tec_olcum_2015 tec_olcum (actual time=1.738..11.719 rows=122688 loops=3)
+                           Recheck Cond: ((epok >= '2015-03-17 00:00:00+00'::timestamp with time zone) AND (epok < '2015-03-19 00:00:00+00'::timestamp with time zone))
+                           Rows Removed by Index Recheck: 5579
+                           Heap Blocks: lossy=2080
+                           Buffers: shared hit=2075 read=69
+                           ->  Bitmap Index Scan on tec_olcum_2015_epok_idx (actual time=0.724..0.724 rows=20800 loops=1)
+                                 Index Cond: ((epok >= '2015-03-17 00:00:00+00'::timestamp with time zone) AND (epok < '2015-03-19 00:00:00+00'::timestamp with time zone))
+                                 Buffers: shared hit=64
+ Planning:
+   Buffers: shared hit=1
+ Planning Time: 0.120 ms
+ Execution Time: 110.835 ms
+(31 satýr)
+
+                                                                                                                               QUERY PLAN                                                                                                                               
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate (actual time=5.607..5.610 rows=2 loops=1)
+   Group Key: o.merkez_id
+   Buffers: shared hit=227 read=12
+   ->  Sort (actual time=5.600..5.602 rows=40 loops=1)
+         Sort Key: o.merkez_id
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=227 read=12
+         ->  Hash Join (actual time=4.483..5.594 rows=40 loops=1)
+               Hash Cond: (o.hucre_id = h.hucre_id)
+               Buffers: shared hit=227 read=12
+               ->  Bitmap Heap Scan on tec_olcum_2015 o (actual time=0.785..1.707 rows=10224 loops=1)
+                     Recheck Cond: (epok = '2015-03-17 18:00:00+00'::timestamp with time zone)
+                     Rows Removed by Index Recheck: 19376
+                     Heap Blocks: lossy=160
+                     Buffers: shared hit=227
+                     ->  Bitmap Index Scan on tec_olcum_2015_epok_idx (actual time=0.632..0.632 rows=1600 loops=1)
+                           Index Cond: (epok = '2015-03-17 18:00:00+00'::timestamp with time zone)
+                           Buffers: shared hit=67
+               ->  Hash (actual time=3.584..3.584 rows=20 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared read=12
+                     ->  Bitmap Heap Scan on gim_hucre h (actual time=3.520..3.578 rows=20 loops=1)
+                           Filter: st_intersects(hucre, '0103000020E610000001000000050000000000000000003A4000000000000042400000000000003A40000000000000454000000000008046400000000000004540000000000080464000000000000042400000000000003A400000000000004240'::geometry)
+                           Rows Removed by Filter: 4
+                           Heap Blocks: exact=8
+                           Buffers: shared read=12
+                           ->  Bitmap Index Scan on gim_hucre_hucre_gist (actual time=0.575..0.575 rows=24 loops=1)
+                                 Index Cond: (hucre && '0103000020E610000001000000050000000000000000003A4000000000000042400000000000003A40000000000000454000000000008046400000000000004540000000000080464000000000000042400000000000003A400000000000004240'::geometry)
+                                 Buffers: shared read=4
+ Planning:
+   Buffers: shared hit=136 read=38 dirtied=3
+ Planning Time: 63.679 ms
+ Execution Time: 13.646 ms
+(33 satýr)
+
+                                                                                                                               QUERY PLAN                                                                                                                               
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate (actual time=2.015..2.017 rows=2 loops=1)
+   Group Key: o.merkez_id
+   Buffers: shared hit=236
+   ->  Sort (actual time=2.011..2.012 rows=40 loops=1)
+         Sort Key: o.merkez_id
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=236
+         ->  Hash Join (actual time=0.885..2.007 rows=40 loops=1)
+               Hash Cond: (o.hucre_id = h.hucre_id)
+               Buffers: shared hit=236
+               ->  Bitmap Heap Scan on tec_olcum_2015 o (actual time=0.723..1.654 rows=10224 loops=1)
+                     Recheck Cond: (epok = '2015-03-17 18:00:00+00'::timestamp with time zone)
+                     Rows Removed by Index Recheck: 19376
+                     Heap Blocks: lossy=160
+                     Buffers: shared hit=224
+                     ->  Bitmap Index Scan on tec_olcum_2015_epok_idx (actual time=0.574..0.574 rows=1600 loops=1)
+                           Index Cond: (epok = '2015-03-17 18:00:00+00'::timestamp with time zone)
+                           Buffers: shared hit=64
+               ->  Hash (actual time=0.054..0.054 rows=20 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=12
+                     ->  Bitmap Heap Scan on gim_hucre h (actual time=0.033..0.050 rows=20 loops=1)
+                           Filter: st_intersects(hucre, '0103000020E610000001000000050000000000000000003A4000000000000042400000000000003A40000000000000454000000000008046400000000000004540000000000080464000000000000042400000000000003A400000000000004240'::geometry)
+                           Rows Removed by Filter: 4
+                           Heap Blocks: exact=8
+                           Buffers: shared hit=12
+                           ->  Bitmap Index Scan on gim_hucre_hucre_gist (actual time=0.013..0.013 rows=24 loops=1)
+                                 Index Cond: (hucre && '0103000020E610000001000000050000000000000000003A4000000000000042400000000000003A40000000000000454000000000008046400000000000004540000000000080464000000000000042400000000000003A400000000000004240'::geometry)
+                                 Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=7
+ Planning Time: 0.250 ms
+ Execution Time: 2.043 ms
+(33 satýr)
+

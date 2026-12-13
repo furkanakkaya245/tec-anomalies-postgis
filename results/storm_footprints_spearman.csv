@@ -1,0 +1,9 @@
+merkez,isaret,firtinalar,n,spearman_rho,p_permutasyon
+CODE,pozitif,tum,223,0.547,0.0005
+CODE,pozitif,siddetli,26,0.246,0.2234
+CODE,negatif,tum,223,0.595,0.0005
+CODE,negatif,siddetli,26,0.344,0.0860
+ESA,pozitif,tum,223,0.546,0.0005
+ESA,pozitif,siddetli,26,0.291,0.1449
+ESA,negatif,tum,223,0.618,0.0005
+ESA,negatif,siddetli,26,0.298,0.1474

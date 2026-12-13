@@ -1,0 +1,54 @@
+SET
+SET
+                                                        QUERY PLAN                                                         
+---------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate (actual time=6667.165..6680.722 rows=1 loops=1)
+   Buffers: shared hit=14359 read=2429871
+   ->  Gather (actual time=6667.039..6680.705 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=14359 read=2429871
+         ->  Partial Aggregate (actual time=6595.754..6595.756 rows=1 loops=3)
+               Buffers: shared hit=14359 read=2429871
+               ->  Parallel Append (actual time=77.288..6592.097 rows=17828 loops=3)
+                     Buffers: shared hit=14359 read=2429871
+                     ->  Parallel Seq Scan on tec_olcum_2016 tec_olcum_6 (actual time=59.088..2681.826 rows=8784 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 67346928
+                           Buffers: shared hit=289 read=363847
+                     ->  Parallel Seq Scan on tec_olcum_2018 tec_olcum_8 (actual time=46.115..2725.208 rows=8760 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 67162920
+                           Buffers: shared hit=8694 read=354402
+                     ->  Parallel Seq Scan on tec_olcum_2015 tec_olcum_5 (actual time=81.543..3089.805 rows=8760 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 67162920
+                           Buffers: shared hit=5039 read=358052
+                     ->  Parallel Seq Scan on tec_olcum_2017 tec_olcum_7 (actual time=48.909..2843.933 rows=8760 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 67162920
+                           Buffers: shared hit=290 read=362806
+                     ->  Parallel Seq Scan on tec_olcum_2014 tec_olcum_4 (actual time=1.388..870.581 rows=1756 loops=3)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 16438436
+                           Buffers: shared read=266598
+                     ->  Parallel Seq Scan on tec_olcum_2011 tec_olcum_1 (actual time=32.705..1911.679 rows=4380 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 44776740
+                           Buffers: shared read=242080
+                     ->  Parallel Seq Scan on tec_olcum_2013 tec_olcum_3 (actual time=175.656..1793.577 rows=4380 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 44776740
+                           Buffers: shared hit=15 read=242046
+                     ->  Parallel Seq Scan on tec_olcum_2012 tec_olcum_2 (actual time=126.653..2112.359 rows=4392 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 44408664
+                           Buffers: shared hit=32 read=240040
+                     ->  Parallel Seq Scan on tec_olcum_diger tec_olcum_9 (actual time=0.002..0.002 rows=0 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+ Planning:
+   Buffers: shared hit=583 read=4
+ Planning Time: 31.502 ms
+ Execution Time: 6681.175 ms
+(48 satýr)
+

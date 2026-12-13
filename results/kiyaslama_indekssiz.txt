@@ -1,0 +1,238 @@
+        calisma_zamani        | tec_olcum_indeks_sayisi 
+------------------------------+-------------------------
+ 2026-12-12 10:06:34.51979+00 |                       0
+(1 satýr)
+
+                                                                                              QUERY PLAN                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate (actual time=1624.450..1631.428 rows=1 loops=1)
+   Buffers: shared read=363096
+   ->  Gather (actual time=1624.360..1631.402 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared read=363096
+         ->  Partial Aggregate (actual time=1550.334..1550.335 rows=1 loops=3)
+               Buffers: shared read=363096
+               ->  Parallel Seq Scan on tec_olcum_2015 tec_olcum (actual time=19.374..1549.455 rows=2920 loops=3)
+                     Filter: ((epok >= '2015-01-01 00:00:00+00'::timestamp with time zone) AND (epok < '2016-01-01 00:00:00+00'::timestamp with time zone) AND (merkez_id = 1) AND (hucre_id = 1410))
+                     Rows Removed by Filter: 22387640
+                     Buffers: shared read=363096
+ Planning:
+   Buffers: shared hit=125 read=14 dirtied=1
+ Planning Time: 29.509 ms
+ Execution Time: 1632.135 ms
+(16 satýr)
+
+                                                                                              QUERY PLAN                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate (actual time=1590.534..1597.435 rows=1 loops=1)
+   Buffers: shared hit=96 read=363000
+   ->  Gather (actual time=1590.307..1597.422 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=96 read=363000
+         ->  Partial Aggregate (actual time=1527.442..1527.443 rows=1 loops=3)
+               Buffers: shared hit=96 read=363000
+               ->  Parallel Seq Scan on tec_olcum_2015 tec_olcum (actual time=16.967..1526.933 rows=2920 loops=3)
+                     Filter: ((epok >= '2015-01-01 00:00:00+00'::timestamp with time zone) AND (epok < '2016-01-01 00:00:00+00'::timestamp with time zone) AND (merkez_id = 1) AND (hucre_id = 1410))
+                     Rows Removed by Filter: 22387640
+                     Buffers: shared hit=96 read=363000
+ Planning Time: 0.086 ms
+ Execution Time: 1597.457 ms
+(14 satýr)
+
+                                                        QUERY PLAN                                                         
+---------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate (actual time=14360.654..14372.302 rows=1 loops=1)
+   Buffers: shared hit=15452 read=2428820 dirtied=1661360 written=1659025
+   ->  Gather (actual time=14360.422..14372.288 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=15452 read=2428820 dirtied=1661360 written=1659025
+         ->  Partial Aggregate (actual time=14289.445..14289.448 rows=1 loops=3)
+               Buffers: shared hit=15452 read=2428820 dirtied=1661360 written=1659025
+               ->  Parallel Append (actual time=0.753..14284.177 rows=17828 loops=3)
+                     Buffers: shared hit=15452 read=2428820 dirtied=1661360 written=1659025
+                     ->  Parallel Seq Scan on tec_olcum_2016 tec_olcum_6 (actual time=0.965..7395.574 rows=8784 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 67346928
+                           Buffers: shared read=364136 dirtied=364085 written=364084
+                     ->  Parallel Seq Scan on tec_olcum_2017 tec_olcum_7 (actual time=1.141..6329.731 rows=8760 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 67162920
+                           Buffers: shared read=363096 dirtied=363091 written=363064
+                     ->  Parallel Seq Scan on tec_olcum_2018 tec_olcum_8 (actual time=157.831..2791.593 rows=2920 loops=3)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 22387640
+                           Buffers: shared hit=14488 read=348608 dirtied=350717 written=348512
+                     ->  Parallel Seq Scan on tec_olcum_2015 tec_olcum_5 (actual time=46.001..2790.265 rows=8760 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 67162920
+                           Buffers: shared hit=192 read=362904
+                     ->  Parallel Seq Scan on tec_olcum_2014 tec_olcum_4 (actual time=1.840..3414.415 rows=2634 loops=2)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 24657654
+                           Buffers: shared hit=256 read=266360 dirtied=237539 written=237493
+                     ->  Parallel Seq Scan on tec_olcum_2013 tec_olcum_3 (actual time=3.890..4672.108 rows=4380 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 44776740
+                           Buffers: shared hit=256 read=241824 dirtied=129207 written=129194
+                     ->  Parallel Seq Scan on tec_olcum_2011 tec_olcum_1 (actual time=0.624..3694.539 rows=4380 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 44776740
+                           Buffers: shared read=242080 dirtied=106026 written=106016
+                     ->  Parallel Seq Scan on tec_olcum_2012 tec_olcum_2 (actual time=0.146..2757.607 rows=4392 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+                           Rows Removed by Filter: 44408664
+                           Buffers: shared hit=260 read=239812 dirtied=110695 written=110662
+                     ->  Parallel Seq Scan on tec_olcum_diger tec_olcum_9 (actual time=0.003..0.003 rows=0 loops=1)
+                           Filter: ((merkez_id = 1) AND (hucre_id = 1410))
+ Planning:
+   Buffers: shared hit=141 read=3 dirtied=1
+ Planning Time: 38.668 ms
+ Execution Time: 14372.340 ms
+(48 satýr)
+
+                                                                            QUERY PLAN                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate (actual time=1143.325..1164.478 rows=2 loops=1)
+   Group Key: tec_olcum.merkez_id
+   Buffers: shared hit=238 read=362872 written=92
+   ->  Gather Merge (actual time=1143.304..1164.457 rows=6 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=238 read=362872 written=92
+         ->  Sort (actual time=1077.707..1077.709 rows=2 loops=3)
+               Sort Key: tec_olcum.merkez_id
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared hit=238 read=362872 written=92
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               Worker 1:  Sort Method: quicksort  Memory: 25kB
+               ->  Partial HashAggregate (actual time=1077.691..1077.693 rows=2 loops=3)
+                     Group Key: tec_olcum.merkez_id
+                     Batches: 1  Memory Usage: 24kB
+                     Buffers: shared hit=224 read=362872 written=92
+                     Worker 0:  Batches: 1  Memory Usage: 24kB
+                     Worker 1:  Batches: 1  Memory Usage: 24kB
+                     ->  Parallel Seq Scan on tec_olcum_2015 tec_olcum (actual time=132.895..1067.779 rows=122688 loops=3)
+                           Filter: ((epok >= '2015-03-17 00:00:00+00'::timestamp with time zone) AND (epok < '2015-03-19 00:00:00+00'::timestamp with time zone))
+                           Rows Removed by Filter: 22267872
+                           Buffers: shared hit=224 read=362872 written=92
+ Planning:
+   Buffers: shared hit=12
+ Planning Time: 0.104 ms
+ Execution Time: 1164.522 ms
+(27 satýr)
+
+                                                                            QUERY PLAN                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate (actual time=1040.532..1049.756 rows=2 loops=1)
+   Group Key: tec_olcum.merkez_id
+   Buffers: shared hit=334 read=362776
+   ->  Gather Merge (actual time=1040.519..1049.742 rows=6 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=334 read=362776
+         ->  Sort (actual time=979.915..979.916 rows=2 loops=3)
+               Sort Key: tec_olcum.merkez_id
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared hit=334 read=362776
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               Worker 1:  Sort Method: quicksort  Memory: 25kB
+               ->  Partial HashAggregate (actual time=979.900..979.901 rows=2 loops=3)
+                     Group Key: tec_olcum.merkez_id
+                     Batches: 1  Memory Usage: 24kB
+                     Buffers: shared hit=320 read=362776
+                     Worker 0:  Batches: 1  Memory Usage: 24kB
+                     Worker 1:  Batches: 1  Memory Usage: 24kB
+                     ->  Parallel Seq Scan on tec_olcum_2015 tec_olcum (actual time=134.980..970.993 rows=122688 loops=3)
+                           Filter: ((epok >= '2015-03-17 00:00:00+00'::timestamp with time zone) AND (epok < '2015-03-19 00:00:00+00'::timestamp with time zone))
+                           Rows Removed by Filter: 22267872
+                           Buffers: shared hit=320 read=362776
+ Planning Time: 0.095 ms
+ Execution Time: 1049.792 ms
+(25 satýr)
+
+                                                                                                                                     QUERY PLAN                                                                                                                                     
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate (actual time=900.725..911.166 rows=2 loops=1)
+   Group Key: o.merkez_id
+   Buffers: shared hit=453 read=362692
+   ->  Gather Merge (actual time=900.717..911.156 rows=2 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=453 read=362692
+         ->  Partial GroupAggregate (actual time=801.941..801.943 rows=1 loops=3)
+               Group Key: o.merkez_id
+               Buffers: shared hit=453 read=362692
+               ->  Sort (actual time=801.931..801.934 rows=13 loops=3)
+                     Sort Key: o.merkez_id
+                     Sort Method: quicksort  Memory: 25kB
+                     Buffers: shared hit=453 read=362692
+                     Worker 0:  Sort Method: quicksort  Memory: 25kB
+                     Worker 1:  Sort Method: quicksort  Memory: 25kB
+                     ->  Hash Join (actual time=490.042..801.903 rows=13 loops=3)
+                           Hash Cond: (o.hucre_id = h.hucre_id)
+                           Buffers: shared hit=439 read=362692
+                           ->  Parallel Seq Scan on tec_olcum_2015 o (actual time=488.580..800.395 rows=3408 loops=3)
+                                 Filter: (epok = '2015-03-17 18:00:00+00'::timestamp with time zone)
+                                 Rows Removed by Filter: 22387152
+                                 Buffers: shared hit=416 read=362680
+                           ->  Hash (actual time=1.945..1.946 rows=20 loops=2)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=12 read=12
+                                 ->  Bitmap Heap Scan on gim_hucre h (actual time=1.871..1.932 rows=20 loops=2)
+                                       Filter: st_intersects(hucre, '0103000020E610000001000000050000000000000000003A4000000000000042400000000000003A40000000000000454000000000008046400000000000004540000000000080464000000000000042400000000000003A400000000000004240'::geometry)
+                                       Rows Removed by Filter: 4
+                                       Heap Blocks: exact=8
+                                       Buffers: shared hit=12 read=12
+                                       ->  Bitmap Index Scan on gim_hucre_hucre_gist (actual time=0.188..0.188 rows=24 loops=2)
+                                             Index Cond: (hucre && '0103000020E610000001000000050000000000000000003A4000000000000042400000000000003A40000000000000454000000000008046400000000000004540000000000080464000000000000042400000000000003A400000000000004240'::geometry)
+                                             Buffers: shared hit=4 read=4
+ Planning:
+   Buffers: shared hit=146 read=29
+ Planning Time: 343.687 ms
+ Execution Time: 917.374 ms
+(38 satýr)
+
+                                                                                                                                     QUERY PLAN                                                                                                                                     
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate (actual time=833.752..841.748 rows=2 loops=1)
+   Group Key: o.merkez_id
+   Buffers: shared hit=549 read=362584
+   ->  Gather Merge (actual time=833.739..841.732 rows=2 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=549 read=362584
+         ->  Partial GroupAggregate (actual time=755.974..755.978 rows=1 loops=3)
+               Group Key: o.merkez_id
+               Buffers: shared hit=549 read=362584
+               ->  Sort (actual time=755.970..755.973 rows=13 loops=3)
+                     Sort Key: o.merkez_id
+                     Sort Method: quicksort  Memory: 25kB
+                     Buffers: shared hit=549 read=362584
+                     Worker 0:  Sort Method: quicksort  Memory: 25kB
+                     Worker 1:  Sort Method: quicksort  Memory: 25kB
+                     ->  Hash Join (actual time=538.042..755.943 rows=13 loops=3)
+                           Hash Cond: (o.hucre_id = h.hucre_id)
+                           Buffers: shared hit=535 read=362584
+                           ->  Parallel Seq Scan on tec_olcum_2015 o (actual time=537.432..755.241 rows=3408 loops=3)
+                                 Filter: (epok = '2015-03-17 18:00:00+00'::timestamp with time zone)
+                                 Rows Removed by Filter: 22387152
+                                 Buffers: shared hit=512 read=362584
+                           ->  Hash (actual time=1.646..1.647 rows=20 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=12
+                                 ->  Bitmap Heap Scan on gim_hucre h (actual time=1.605..1.635 rows=20 loops=1)
+                                       Filter: st_intersects(hucre, '0103000020E610000001000000050000000000000000003A4000000000000042400000000000003A40000000000000454000000000008046400000000000004540000000000080464000000000000042400000000000003A400000000000004240'::geometry)
+                                       Rows Removed by Filter: 4
+                                       Buffers: shared hit=12
+                                       ->  Bitmap Index Scan on gim_hucre_hucre_gist (actual time=0.036..0.036 rows=24 loops=1)
+                                             Index Cond: (hucre && '0103000020E610000001000000050000000000000000003A4000000000000042400000000000003A40000000000000454000000000008046400000000000004540000000000080464000000000000042400000000000003A400000000000004240'::geometry)
+                                             Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.242 ms
+ Execution Time: 841.781 ms
+(37 satýr)
+
