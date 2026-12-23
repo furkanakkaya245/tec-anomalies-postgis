@@ -85,21 +85,21 @@ Sections 6 and 7 show how each weakness was removed and by how much.
 ## 4. Literature review
 
 Eleven searches in Consensus (December 2026) returned 194 different papers; the
-nine closest to this project are listed below.
+nine closest to this project are listed below. All nine are indexed in Scopus.
 
 | Theme | Paper | Citations¹ | What it does | Relation to this project |
 |---|---|---|---|---|
-| Storm response | Mendillo (2006), *Rev. Geophys.* | 539 | Reviews storm-time TEC, with disturbance patterns from 180 storms by season and solar cycle. | Physical reference for our maps of positive and negative anomalies. |
+| Storm response | Mendillo (2006), *Rev. Geophys.* | 567 | Reviews storm-time TEC, with disturbance patterns from 180 storms by season and solar cycle. | Physical reference for our maps of positive and negative anomalies. |
 | Storm response | Gulyaeva et al. (2014), *Adv. Radio Sci.* | 12 | Relates global storm-index maps to 77 intense and 230 moderate Dst storms; negative storms are 1.5–2 times as intense as positive ones. | Same Dst classes. We measure connected *events* instead of an index. |
-| **Baseline** | Gulyaeva & Stanislawska (2008), *Ann. Geophys.* | 68 | Defines a planetary storm index from GIMs: log of TEC relative to the median of the 27 days before. | Published precedent for our baseline window, and for the log scale that v2 adopts. |
-| **Baseline** | Adolfs et al. (2022), *Remote Sens.* | 13 | Neural network that predicts storm-time TEC relative to the preceding 27-day median; storms from Dst < −50 nT. | Shows that the 27-day trailing median is still in use as the reference. |
-| **Advanced** | Colonna et al. (2023), *Geosciences* | 31 | Tests tens of thousands of parameter settings for TEC anomaly detection on mostly 20-year series over Italy, scored against earthquakes. | Also finds that the best threshold can differ for positive and negative anomalies. We score against storms, on global maps. |
-| **Advanced** | Lin et al. (2026), *Space Weather* | 3 | Replaces the sliding-window background with a deep-learning forecast (CODE maps, test years 2016–2018); fewer false anomalies on quiet days than sliding IQR. | Closest baseline-vs-advanced comparison. We improve the background without training a model. |
-| Tracking | Meng et al. (2024), *Space Weather* | 16 | Extracts regions of raised TEC from JPL maps, 2003–2022. | Object-based view of *absolute* TEC; we extract *anomalies*. |
+| **Baseline** | Gulyaeva & Stanislawska (2008), *Ann. Geophys.* | 71 | Defines a planetary storm index from GIMs: log of TEC relative to the median of the 27 days before. | Published precedent for our baseline window, and for the log scale that v2 adopts. |
+| **Baseline** | Adolfs et al. (2022), *Remote Sens.* | 12 | Neural network that predicts storm-time TEC relative to the preceding 27-day median; storms from Dst < −50 nT. | Shows that the 27-day trailing median is still in use as the reference. |
+| **Advanced** | Colonna et al. (2023), *Geosciences* | 28 | Tests tens of thousands of parameter settings for TEC anomaly detection on mostly 20-year series over Italy, scored against earthquakes. | Also finds that the best threshold can differ for positive and negative anomalies. We score against storms, on global maps. |
+| **Advanced** | Lin et al. (2026), *Space Weather* | 2 | Replaces the sliding-window background with a deep-learning forecast (CODE maps, test years 2016–2018); fewer false anomalies on quiet days than sliding IQR. | Closest baseline-vs-advanced comparison. We improve the background without training a model. |
+| Tracking | Meng et al. (2024), *Space Weather* | 14 | Extracts regions of raised TEC from JPL maps, 2003–2022. | Object-based view of *absolute* TEC; we extract *anomalies*. |
 | Tracking | Cafolla et al. (2025), *Space Weather* | 3 | Tracks the highest-TEC regions as space-time objects over 20 years. | Closest tracking method; we link both signs and tie events to storms. |
-| Data | Roma-Dollase et al. (2018), *J. Geod.* | 261 | Compares seven GIM techniques over a solar cycle and finds them consistent. | Value-level consistency; we add agreement at *event* level. |
+| Data | Roma-Dollase et al. (2018), *J. Geod.* | 296 | Compares seven GIM techniques over a solar cycle and finds them consistent. | Value-level consistency; we add agreement at *event* level. |
 
-¹ Citation counts from Crossref, December 2026.
+¹ Citation counts from Scopus, 23 December 2026.
 
 **What the literature says about the baseline.**
 
