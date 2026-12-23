@@ -74,12 +74,15 @@ BENCHMARK = [
     ("S3  all cells, 48 h storm window", 1050.0, 111.0),
     ("S4  Turkey box, one epoch", 842.0, 2.0),
 ]
-# 10_parametre_tarama.py, pooled 2012 + 2015 + 2017, CODE:
-# (label, k, false alarm %, AUC severe vs quiet, positive - negative bias)
+# 10_parametre_tarama.py / results/tarama_v2.txt, pooled 2012 + 2015 + 2017, CODE:
+# (role, label, k, false alarm %, AUC severe vs quiet, positive - negative bias)
+# v0 = baseline (trailing 27-day median +- IQR, TECU), run 'geri27'
 VARIANTS = [
-    ("v1  centred 15 d", 2.0, 1.65, 0.931, 1.05),
-    ("v1 + storms excluded", 2.0, 1.99, 0.954, 1.23),
-    ("v2  log + storms excluded", 3.0, 0.73, 0.943, -0.13),
+    ("baseline", "baseline v0  trailing 27 d", 1.5, 7.77, 0.847, 2.92),
+    ("baseline", "baseline v0  trailing 27 d", 3.0, 0.35, 0.856, 0.44),
+    ("step", "v1  centred 15 d", 2.0, 1.65, 0.931, 1.05),
+    ("step", "v1 + storms excluded", 2.0, 1.99, 0.954, 1.23),
+    ("final", "v2  log + storms excluded", 3.0, 0.73, 0.943, -0.13),
 ]
 # 08_anomali_ozet.sql, 2011-2018, area-weighted anomalous area (%)
 STORM_CLASS = [
@@ -100,6 +103,7 @@ def style(fmt):
         width, sizes = 6.3, (9, 8, 7)
     base, mid, small = sizes
     plt.rcParams.update({
+        "font.family": "DejaVu Sans",
         "font.size": base, "axes.labelsize": base, "axes.titlesize": base,
         "legend.fontsize": mid, "xtick.labelsize": small, "ytick.labelsize": small,
         "axes.spines.top": False, "axes.spines.right": False,
@@ -244,28 +248,41 @@ def fig_benchmark(out, width, sizes):
 
 def fig_variant_scan(out, width, sizes):
     base, mid, small = sizes
-    fig, ax = plt.subplots(figsize=(width, width * 0.55))
-    offsets = {  # label placement (points) chosen so labels clear each other
-        "v1  centred 15 d": (9, 0, "left"),
-        "v1 + storms excluded": (9, 0, "left"),
-        "v2  log + storms excluded": (9, 0, "left"),
+    fig, ax = plt.subplots(figsize=(width, width * 0.58))
+    # label placement (points), chosen so that labels clear each other
+    offsets = {
+        ("baseline", 1.5): (-9, 0, "right", "center"),
+        ("baseline", 3.0): (9, 0, "left", "center"),
+        ("step", "v1  centred 15 d"): (9, -2, "left", "center"),
+        ("step", "v1 + storms excluded"): (9, 2, "left", "center"),
+        ("final", None): (0, 9, "center", "bottom"),
     }
-    for lab, k, fa, auc, bias in VARIANTS:
-        final = lab.startswith("v2")
-        ax.scatter([fa], [auc], s=60 if final else 36, color=NEG if final else GREY,
-                   zorder=3, edgecolor=DARK if final else "none")
-        dx, dy, ha = offsets[lab]
+    for role, lab, k, fa, auc, bias in VARIANTS:
+        if role == "baseline":
+            ax.scatter([fa], [auc], s=40, marker="s", facecolor="white",
+                       edgecolor=POS, linewidth=1.3, zorder=3)
+            col, weight, key = POS, "normal", (role, k)
+        elif role == "final":
+            ax.scatter([fa], [auc], s=60, color=NEG, edgecolor=DARK, zorder=3)
+            col, weight, key = DARK, "bold", (role, None)
+        else:
+            ax.scatter([fa], [auc], s=36, color=GREY, edgecolor="none", zorder=3)
+            col, weight, key = GREY, "normal", (role, lab)
+        dx, dy, ha, va = offsets[key]
         ax.annotate(f"{lab} (k = {k:g})\nsign bias {bias:+.2f}", (fa, auc),
-                    xytext=(dx, dy), textcoords="offset points", ha=ha, va="center",
-                    fontsize=small, color=DARK if final else GREY,
-                    fontweight="bold" if final else "normal")
-    ax.set_xlabel("False alarms on quiet days (% of area)")
+                    xytext=(dx, dy), textcoords="offset points", ha=ha, va=va,
+                    fontsize=small, color=col, fontweight=weight)
+    ax.set_xscale("log")
+    ax.set_xlim(0.2, 14)
+    ax.set_xticks([0.3, 1, 3, 10])
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.xaxis.set_minor_formatter(FuncFormatter(lambda v, _: ""))
+    ax.set_ylim(0.83, 0.98)
+    ax.set_xlabel("False alarms on quiet days (% of area, log scale)")
     ax.set_ylabel("AUC, severe storm vs quiet epochs")
-    ax.set_xlim(0, 3.5)
-    ax.set_ylim(0.92, 0.96)
-    ax.set_title("Final method: fewest false alarms at near-best AUC (CODE)")
-    ax.text(0.99, 0.02, "upper left = better", transform=ax.transAxes, ha="right",
-            va="bottom", fontsize=small, color=GREY)
+    ax.set_title("Advanced method vs baseline: better storm separation, less sign bias (CODE)")
+    ax.text(0.98, 0.40, "\u2191 higher AUC = better\n\u2190 fewer false alarms = better",
+            transform=ax.transAxes, ha="right", va="center", fontsize=small, color=GREY)
     save(fig, out, "variant_scan.png")
 
 
@@ -582,7 +599,9 @@ def fig_animation(conn, out, start, end, mid_id, coast, step, fps):
 
 
 LABEL_OFFSETS = [(-8, 10, "right"), (-8, -12, "right"), (8, 10, "left"), (8, -12, "left"),
-                 (-8, 26, "right"), (-8, -28, "right"), (8, 26, "left"), (8, -28, "left")]
+                 (-8, 26, "right"), (-8, -28, "right"), (8, 26, "left"), (8, -28, "left"),
+                 (-10, 44, "right"), (10, 44, "left"), (-10, -46, "right"), (10, -46, "left"),
+                 (-30, 60, "right"), (30, 60, "left"), (-30, 78, "right"), (-30, -66, "right")]
 
 
 def place_labels(ax, items, fontsize):
@@ -608,6 +627,7 @@ def relabel(ax):
         for dx, dy, ha in LABEL_OFFSETS:
             ann = ax.annotate(text, (x, y), xytext=(dx * k, dy * k), textcoords="offset points",
                               ha=ha, va="center", fontsize=fontsize, color=DARK, zorder=5,
+                              bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85),
                               arrowprops=dict(arrowstyle="-", color=GREY, lw=0.5))
             bb = ann.get_window_extent(rend).expanded(1.05, 1.15)
             inside = (bb.x0 >= axbox.x0 and bb.x1 <= axbox.x1 and bb.y0 >= axbox.y0 and bb.y1 <= axbox.y1)
@@ -734,8 +754,10 @@ def fig_storm_footprints(conn, out, width, sizes, mid_id):
         ax.set_title(f"{lab} events\nρ = {rho_all:.2f} all, {rho_sev:.2f} severe".replace("-", "−"))
         ax.set_xlim(-40, dst.min() - 12)
         ax.set_ylim(0, ymax)
-        # label the three strongest storms and the largest footprint of this sign
-        idx = sorted(set(np.argsort(dst)[:3]) | {int(np.argmax(vals))}, key=lambda j: -vals[j])
+        # label the strongest storm and the storms with the largest negative and positive
+        # footprint (the same storms in both panels, so the two can be compared)
+        idx = sorted({int(np.argmin(dst)), int(np.argmax(neg)), int(np.argmax(pos))},
+                     key=lambda j: -vals[j])
         place_labels(ax, [(dst[i], vals[i], f"{t[i]:%d %b %Y}") for i in idx], small)
         ax.set_xlabel("Minimum Dst of the storm (nT)")
     axes[0].set_ylabel("Largest event area\n(million km²; globe = 510)")
